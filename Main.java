@@ -6,7 +6,7 @@ import java.util.concurrent.*;
 import java.util.function.*;
 import java.util.stream.Collectors;
 
-public class hdhdh {
+public class Main {
     record Doctor(int id, String name, String specialization, int fee) {}
     record Patient(int id, String name) {}
     enum Status {BOOKED, CANCELLED}
@@ -171,13 +171,13 @@ public class hdhdh {
             System.out.println("No appointments available.");
             return;
         }
-        appointments.forEach(hdhdh::printAppointment);
+        appointments.forEach(Main::printAppointment);
     }
     static void searchAppointment() {
         System.out.print("Enter Appointment ID: ");
         int id = Integer.parseInt(sc.nextLine().strip());
         Optional<Appointment> result = appointments.stream().filter(a -> a.id() == id).findFirst();
-        result.ifPresentOrElse(hdhdh::printAppointment,1 () -> System.out.println("Appointment not found."));
+        result.ifPresentOrElse(Main::printAppointment,1 () -> System.out.println("Appointment not found."));
     }
     static void cancelAppointment() {
         System.out.print("Enter Appointment ID: ");
@@ -205,7 +205,7 @@ public class hdhdh {
             System.out.println("No appointments scheduled today.");
             return;
         }
-        result.forEach(hdhdh::printAppointment);
+        result.forEach(Main::printAppointment);
     }
     static StatisticsPart calculateStatistics() {
         long total = appointments.size();
